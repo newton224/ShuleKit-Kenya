@@ -105,13 +105,15 @@ export default async function HomePage() {
               <div className="rounded-[1.5rem] bg-white p-3 sm:p-5">
                 <HeroArt className="mx-auto w-full" />
               </div>
-              <div className="absolute -bottom-5 -left-2 rounded-2xl border border-white/15 bg-white px-4 py-3 text-slate-900 shadow-xl sm:-left-7">
-                <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">Your teaching toolkit</p>
-                <p className="mt-1 text-sm font-extrabold">Plan · Teach · Assess</p>
-              </div>
-              <div className="absolute -top-4 -right-2 rounded-2xl bg-amber-300 px-4 py-3 text-slate-900 shadow-xl sm:-right-5">
-                <p className="text-xs font-bold">Made for Kenya</p>
-                <p className="text-lg font-black leading-tight">CBC / CBE</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <div className="min-w-0 rounded-xl border border-white/15 bg-white px-3 py-3 text-slate-900 shadow-sm sm:px-4">
+                  <p className="text-[0.68rem] font-bold tracking-wide text-slate-500 uppercase">Your teaching toolkit</p>
+                  <p className="mt-1 text-sm font-extrabold">Plan · Teach · Assess</p>
+                </div>
+                <div className="min-w-0 rounded-xl bg-amber-300 px-3 py-3 text-slate-900 shadow-sm sm:px-4">
+                  <p className="text-[0.68rem] font-bold">Made for Kenya</p>
+                  <p className="text-lg font-black leading-tight">CBC / CBE</p>
+                </div>
               </div>
             </div>
           </div>
