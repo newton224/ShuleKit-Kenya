@@ -77,7 +77,7 @@ export default async function HomePage() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-sm font-semibold text-white/90 shadow-sm backdrop-blur">
               <Sparkles className="size-4 text-amber-300" aria-hidden="true" />
-              A resource hub for Kenya's CBC classrooms
+              A resource hub for Kenya&apos;s CBC classrooms
             </div>
             <h1 className="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.7rem]">
               Teach with confidence.
