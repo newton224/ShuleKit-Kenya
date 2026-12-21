@@ -37,7 +37,7 @@ jobs:
           rsync -a --delete \
             --exclude='.git/' \
             --exclude='ShuleKit-Kenya-source.zip' \
-            --exclude='.github/workflows/unpack-source.yml' \
+            --exclude='.github/' \
             --exclude='.env' \
             --exclude='.env.local' \
             --exclude='.env.*.local' \
