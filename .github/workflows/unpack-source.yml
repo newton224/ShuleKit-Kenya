@@ -1,0 +1,55 @@
+name: Import uploaded ShuleKit source
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/unpack-source.yml"
+permissions:
+  contents: write
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Safely extract uploaded source archive
+        run: |
+          python3 - <<'PY'
+          import os, stat, zipfile
+          archive = "ShuleKit-Kenya-source.zip"
+          destination = "/tmp/shulekit-source"
+          if not os.path.isfile(archive):
+              raise SystemExit(f"Missing {archive}")
+          os.makedirs(destination, exist_ok=True)
+          with zipfile.ZipFile(archive) as z:
+              for item in z.infolist():
+                  name = item.filename.replace("\\", "/")
+                  parts = name.split("/")
+                  mode = (item.external_attr >> 16) & 0o170000
+                  if name.startswith("/") or any(p == ".." for p in parts) or mode == stat.S_IFLNK:
+                      raise SystemExit(f"Unsafe archive entry: {item.filename}")
+              z.extractall(destination)
+          PY
+      - name: Replace starter files with the uploaded project
+        run: |
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='ShuleKit-Kenya-source.zip' \
+            --exclude='.github/workflows/unpack-source.yml' \
+            --exclude='.env' \
+            --exclude='.env.local' \
+            --exclude='.env.*.local' \
+            /tmp/shulekit-source/ ./
+      - name: Commit imported project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to import."
+            exit 0
+          fi
+          git commit -m "Import complete ShuleKit source project"
+          git push
