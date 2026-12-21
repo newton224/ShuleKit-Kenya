@@ -248,3 +248,152 @@ h4 {
 .dark .search-panel {
   box-shadow: 0 24px 70px rgb(0 0 0 / .22);
 }
+
+
+/* ---------- Responsive polish and browser-safe layout ---------- */
+@layer base {
+  html,
+  body {
+    width: 100%;
+    min-width: 320px;
+    max-width: 100%;
+  }
+
+  html {
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-hero {
+    width: 100%;
+    isolation: isolate;
+  }
+
+  .home-hero .container-page,
+  main,
+  main > section {
+    min-width: 0;
+  }
+
+  .hero-art-frame {
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .search-panel {
+    min-width: 0;
+  }
+
+  #mobile-menu {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #header-search {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+  }
+
+  .level-card,
+  .card,
+  .chip {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 639px) {
+  .container-page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .home-hero .container-page {
+    gap: 2rem;
+    padding-top: 2.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.15rem, 10vw, 3rem);
+    line-height: 1.08;
+    overflow-wrap: normal;
+  }
+
+  .home-hero .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .search-panel {
+    padding: 1rem;
+  }
+
+  .search-panel .chip {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  main section.container-page {
+    margin-top: 3.5rem;
+  }
+
+  .contributor-panel {
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .contributor-panel .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  footer .container-page {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    color-scheme: light;
+  }
+}
