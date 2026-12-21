@@ -16,15 +16,11 @@ import { getTaxonomy } from "@/lib/taxonomy-db";
 
 const levelIcons: Record<string, LucideIcon> = {
   "pre-primary": Baby,
-  "lower-primary": ShapesIcon,
+  "lower-primary": Layers,
   "upper-primary": BookOpen,
   "junior-school": FlaskConical,
   "senior-school": GraduationCap,
 };
-function ShapesIcon(props: React.ComponentProps<LucideIcon>) {
-  return <Layers {...props} />;
-}
-
 const features = [
   { icon: Smartphone, title: "Made for everyday teaching", text: "Find and organise useful classroom materials from your phone, tablet or computer." },
   { icon: BookOpen, title: "Built around the Kenyan CBC", text: "Browse by learning level, grade, subject, term and resource type." },
