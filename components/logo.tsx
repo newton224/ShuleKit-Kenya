@@ -15,7 +15,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link href="/" aria-label="ShuleKit Kenya home" className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark />
-      <span className="font-display text-xl leading-none font-extrabold tracking-tight text-navy dark:text-foreground">
+      <span className="font-display text-[1.05rem] leading-none font-extrabold tracking-tight text-navy dark:text-foreground sm:text-xl">
         ShuleKit<span className="text-bright"> Kenya</span>
       </span>
     </Link>
