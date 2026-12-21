@@ -31,7 +31,7 @@ export function SiteHeader({ categories }: { categories: { slug: string; name: s
       <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 2xl:flex">
           {mainNav.map((item) => (
             <Link
               key={item.href}
@@ -81,12 +81,12 @@ export function SiteHeader({ categories }: { categories: { slug: string; name: s
           <Link
             href={user ? "/dashboard" : "/login"}
             aria-label={user ? "My account" : "Log in"}
-            className="inline-flex size-11 items-center justify-center rounded-xl transition hover:bg-soft xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xl transition hover:bg-soft 2xl:hidden"
           >
             <User className="size-5" aria-hidden="true" />
           </Link>
 
-          <div className="ml-2 hidden min-w-[11rem] items-center justify-end gap-2 xl:flex">
+          <div className="ml-2 hidden min-w-[11rem] items-center justify-end gap-2 2xl:flex">
             {user ? (
               <>
                 <Link href="/dashboard" className="btn btn-outline btn-sm max-w-[9rem]">
@@ -116,7 +116,7 @@ export function SiteHeader({ categories }: { categories: { slug: string; name: s
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex size-11 items-center justify-center rounded-xl transition hover:bg-soft xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xl transition hover:bg-soft 2xl:hidden"
           >
             {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
@@ -139,7 +139,7 @@ export function SiteHeader({ categories }: { categories: { slug: string; name: s
       )}
 
       {menuOpen && (
-        <div id="mobile-menu" className="border-t border-border bg-surface xl:hidden">
+        <div id="mobile-menu" className="border-t border-border bg-surface 2xl:hidden">
           <nav aria-label="Mobile" className="container-page grid gap-1 py-3">
             {mainNav.map((item) => (
               <Link
